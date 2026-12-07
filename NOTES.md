@@ -89,14 +89,13 @@ The headless run completed successfully, read docs/api.md through MCP, and retur
 The verification runs additionally used `--output-format stream-json --verbose`
 to inspect actual tool calls; those runtime logs are not part of the repository.
 
-## Verification and upstream CI limitation
+## Verification
 
-`npm run lint` passes, and `npm test` passes all five tests. Dependencies were
-installed locally with `npm install --no-package-lock` to leave the application
-unchanged. The baseline repository has no `package-lock.json`, while its existing
-CI runs `npm ci`; that CI step cannot succeed without a lockfile. This is an
-upstream limitation, not fixed by this configuration-only submission. A separate
-approved dependency-lockfile change is needed to resolve it.
+`npm run lint` passes, and `npm test` passes all five tests. A fresh local clone
+of the committed branch also passed `npm ci --ignore-scripts`, `npm run lint`
+and all five tests. Both JSON configurations parsed successfully there, and
+the committed hook returned a deny decision for a protected file. Application
+code and the existing dependency lockfile are unchanged.
 
 To repeat the workflow on a fresh checkout: install the prerequisites, trust the
 project, approve the docs server, run the natural-language review above, invoke
